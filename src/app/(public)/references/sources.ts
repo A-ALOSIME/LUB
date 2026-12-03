@@ -1,4 +1,4 @@
-// References transcribed from the GP2 report, pp. 117–120. Original numbering is retained.
+// References transcribed from the updated GP2 report, pp. 116–119. Original numbering is retained.
 export const references: { number: string; citation: string; url?: string }[] = [
   {
     "number": "1",
@@ -102,13 +102,13 @@ export const references: { number: string; citation: string; url?: string }[] = 
   },
   {
     "number": "22",
-    "citation": "M. Szeliga, \"Retrieval-Augmented Generation (RAG) Chatbots for Education: A Survey of Applications,\" Applied Sciences, vol. 15, no. 8, p. 4234, Apr. 2025.",
+    "citation": "J. Swacha and M. Gracel, \"Retrieval-Augmented Generation (RAG) Chatbots for Education: A Survey of Applications,\" Applied Sciences, vol. 15, no. 8, p. 4234, Apr. 2025.",
     "url": "https://doi.org/10.3390/app15084234"
   },
   {
     "number": "23",
-    "citation": "(Authors), \"Retrieval-Augmented Generation for Educational Application: A Systematic Survey,\" Computers and Education: Artificial Intelligence, 2025.",
-    "url": "https://doi.org/10.1016/j.caeai.2025.100578"
+    "citation": "Z. Li, Z. Wang, W. Wang, K. Hung, H. Xie, and F. L. Wang, \"Retrieval-Augmented Generation for Educational Application: A Systematic Survey,\" Computers and Education: Artificial Intelligence, 2025.",
+    "url": "https://doi.org/10.1016/j.caeai.2025.100417"
   },
   {
     "number": "24",
@@ -117,17 +117,17 @@ export const references: { number: string; citation: string; url?: string }[] = 
   },
   {
     "number": "25",
-    "citation": "A. Vashishtha, S. Singh, and R. Sharma, \"Unveiling the Future of Artificial Intelligence in Talent Acquisition: A Bibliometric Analysis of Emerging Trends and Future Directions,\" Journal of Business Research, 2025.",
-    "url": "https://doi.org/10.1016/j.jbusres.2025.115588"
+    "citation": "B. Nishanthi, C. Hariharan, and P. Parthiban, \"Unveiling the future of artificial intelligence in talent acquisition: A bibliometric analysis of emerging trends and future directions,\" Sustain. Futures, vol. 10, Dec. 2025.",
+    "url": "https://doi.org/10.1016/j.sftr.2025.101410"
   },
   {
     "number": "26",
-    "citation": "E. Gonzalez Ehlinger and M. Bone, \"Skills or degree? The rise of skill-based hiring for AI and green jobs,\" Technological Forecasting and Social Change, 2025.",
-    "url": "https://doi.org/10.1016/j.techfore.2025.123801"
+    "citation": "M. Bone, E. González Ehlinger, and F. Stephany, \"Skills or degree? The rise of skill-based hiring for AI and green jobs,\" Technol. Forecast. Soc. Change, vol. 214, May 2025.",
+    "url": "https://doi.org/10.1016/j.techfore.2025.124042"
   },
   {
     "number": "27",
-    "citation": "F. Siddiqui, S. Ahmed, and R. Kaur, \"Reimagining Recruitment: Traditional Methods Meet AI Interventions — A 20-Year Assessment (2003–2023),\" Cogent Business & Management, vol. 12, 2025.",
+    "citation": "A. Rukadikar, K. Khandelwal, and U. Warrier, \"Reimagining recruitment: traditional methods meet AI interventions- A 20-year assessment (2003–2023),\" Cogent Bus. Manag., vol. 12, no. 1, Jan. 2025.",
     "url": "https://doi.org/10.1080/23311975.2025.2454319"
   },
   {
@@ -150,12 +150,7 @@ export const references: { number: string; citation: string; url?: string }[] = 
     "url": "https://www.omg.org/spec/UML/2.5.1/"
   },
   {
-    "number": "31",
-    "citation": "Object Management Group (OMG), \"OMG Unified Modeling Language (OMG UML), Version 2.5.1,\" Formal Specification, Dec. 2017.",
-    "url": "https://www.omg.org/spec/UML/2.5.1/"
-  },
-  {
-    "number": "33",
+    "number": "32",
     "citation": "A. Silberschatz, H. F. Korth, and S. Sudarshan, Database System Concepts, 7th ed. New York, NY: McGraw-Hill Education, 2020, ch. 6-7, pp. 243-328."
   }
 ];
