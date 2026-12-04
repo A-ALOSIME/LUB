@@ -22,7 +22,7 @@ export const references: { number: string; citation: string; url?: string }[] = 
   },
   {
     "number": "5",
-    "citation": "National Center for Sector Non-Profit, \"Volunteerism Regulations and Statistics,\" NCNP Portal, 2024.",
+    "citation": "National Center for Non-Profit Sector, \"Volunteerism Regulations and Statistics,\" NCNP Portal, 2024.",
     "url": "https://ncnp.gov.sa"
   },
   {
@@ -40,7 +40,7 @@ export const references: { number: string; citation: string; url?: string }[] = 
   },
   {
     "number": "9",
-    "citation": "A. Dennis, B. H. Wixom, and R. M. Roth, Systems Analysis and Design, 7th ed. Hoboken, NJ: John Wiley & Sons, 2021, ch. 1, pp. 7–12"
+    "citation": "A. Dennis, B. H. Wixom, and R. M. Roth, Systems Analysis and Design, 7th ed. Hoboken, NJ: John Wiley & Sons, 2021, ch. 1, pp. 7–12."
   },
   {
     "number": "10",
@@ -52,8 +52,8 @@ export const references: { number: string; citation: string; url?: string }[] = 
   },
   {
     "number": "12",
-    "citation": "instagantt, \"What is a Gantt Chart?,\" [Accessed 1 November 2022].",
-    "url": "https://shortest.link/7inc"
+    "citation": "instagantt, \"What is a Gantt Chart?,\"",
+    "url": "https://www.instagantt.com/guides/what-is-gantt-chart"
   },
   {
     "number": "13",
@@ -133,7 +133,7 @@ export const references: { number: string; citation: string; url?: string }[] = 
   {
     "number": "28",
     "citation": "A. Muñoz, \"Privacy-Focused LLM for Local Data Processing,\" Bachelor's Project Report, Open University of Catalonia (UOC), 2024.",
-    "url": "https://openaccess.uoc.edu"
+    "url": "https://hdl.handle.net/10609/151999"
   },
   {
     "number": "29",
@@ -142,7 +142,7 @@ export const references: { number: string; citation: string; url?: string }[] = 
   },
   {
     "number": "30",
-    "citation": "\"Requirements determination,\" in System analysis and design, Don Fowley, 2012, p.112."
+    "citation": "A. Dennis, B. H. Wixom, and R. M. Roth, \"Requirements determination,\" in Systems Analysis and Design, 5th ed. Hoboken, NJ, USA: Wiley, 2012, ch. 3, p. 112."
   },
   {
     "number": "31",
