@@ -1,4 +1,4 @@
-// References transcribed from the updated GP2 report, pp. 116–119. Original numbering is retained.
+// References transcribed from the updated GP2 report, pp. 116–120. Original numbering is retained.
 export const references: { number: string; citation: string; url?: string }[] = [
   {
     "number": "1",
@@ -142,7 +142,7 @@ export const references: { number: string; citation: string; url?: string }[] = 
   },
   {
     "number": "30",
-    "citation": "Requirements determination,\" in System analysis and design, Don Fowley, 2012, p.112."
+    "citation": "\"Requirements determination,\" in System analysis and design, Don Fowley, 2012, p.112."
   },
   {
     "number": "31",
