@@ -1,4 +1,4 @@
-// References transcribed from the updated GP2 report, pp. 116–120. Original numbering is retained.
+// References transcribed from the supplied GP2 Word report. Original numbering is retained.
 export const references: { number: string; citation: string; url?: string }[] = [
   {
     "number": "1",
@@ -132,12 +132,12 @@ export const references: { number: string; citation: string; url?: string }[] = 
   },
   {
     "number": "28",
-    "citation": "A. Muñoz, \"Privacy-Focused LLM for Local Data Processing,\" Bachelor's Project Report, Open University of Catalonia (UOC), 2024.",
+    "citation": "A. Rodríguez Quiñones, \"Privacy-Focused LLM for local data processing: Implementing OLLAMA and RAG to securely query personal files in closed environments,\" B.S. thesis, Universitat Oberta de Catalunya (UOC), Barcelona, Spain, Jan. 2025.",
     "url": "https://hdl.handle.net/10609/151999"
   },
   {
     "number": "29",
-    "citation": "Makandra GmbH, \"Local LLMs in Organisations: Using AI Securely,\" Technical Report, 2024.",
+    "citation": "M. Leimstädtner, \"Local LLMs in Organisations: Using AI Securely,\" makandra, 2026.",
     "url": "https://makandra.de/en/articles/local-llm-548"
   },
   {
