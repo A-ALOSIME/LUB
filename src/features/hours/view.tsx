@@ -1,9 +1,8 @@
 import {t as translateUi} from "@/lib/i18n";
 import { NativeSelect } from "@/components/ui/native-select";
-import { HoursRecordTable } from "./hours-record-table";
 import { academicTerm } from "@/lib/display";
 import {redirect} from "next/navigation";
-import type {AccountReadiness,HourRecord,Term} from "./repository";
+import type {AccountReadiness,Term} from "./repository";
 import type {Locale} from "@/lib/preferences";
 import {DatePickerField} from "@/features/forms/date-input";
 import { FormField } from "@/components/form-field";
@@ -16,4 +15,3 @@ export function TermSelect({terms,value,all=false,locale="ar",className,compact=
  return compact?control:<FormField className={className} label={translateUi((en) ? "en" : "ar", "الفصل الأكاديمي", "Academic term")}>{control}</FormField>;
 }
 export function HoursFields({locale="ar"}:{locale?:Locale}){const en=locale==="en";return <><DatePickerField name="day" label={translateUi((en) ? "en" : "ar", "تاريخ العمل", "Work date")} required locale={locale}/><FormField  label={<>{translateUi((en) ? "en" : "ar", "عدد الساعات", "Hours")}</>}><input type="number" name="hours" min={0} max={1000} step="0.01" required/></FormField><FormField  label={<>{translateUi((en) ? "en" : "ar", "وصف العمل وسبب الإضافة", "Work description and reason for entry")}</>}><textarea name="reason" required maxLength={3000} rows={3}/></FormField></>;}
-export function HoursList({items,locale="ar"}:{items:HourRecord[];locale?:Locale}){return items.length?<HoursRecordTable items={items} locale={locale} personal/>:<p className="workspace-empty">{translateUi((locale==="en") ? "en" : "ar", "لا توجد سجلات ساعات.", "No hours records.")}</p>;}

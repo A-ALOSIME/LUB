@@ -3,14 +3,7 @@ import type {Locale} from "@/lib/preferences";
 import { Switch } from "@/components/ui/switch";
 import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select";
 import { FormField } from "@/components/form-field";
-export function OrganizationTextFields({ prefix, value, locale="ar" }: { prefix: string; value?: { nameAr: string; summary: string; mission: string }; locale?:Locale }) {
-  const en=locale==="en";
-  return <>
-    <FormField  id={`${prefix}-name`} label={<>{translateUi((en) ? "en" : "ar", "اسم الجهة", "Organization name")}</>}><input id={`${prefix}-name`} name="nameAr" dir={en?"ltr":"rtl"} placeholder={translateUi((en) ? "en" : "ar", "مثال: نادي علوم الحاسب", "e.g. Computer Science Club")} required minLength={2} maxLength={120} defaultValue={value?.nameAr ?? ""} /></FormField>
-    <FormField  id={`${prefix}-summary`} label={<>{translateUi((en) ? "en" : "ar", "نبذة مختصرة", "Short description")}</>}><textarea id={`${prefix}-summary`} name="summary" dir={en?"ltr":"rtl"} rows={3} maxLength={1000} placeholder={translateUi((en) ? "en" : "ar", "نبذة قصيرة عن الجهة", "A short introduction to the organization")} defaultValue={value?.summary ?? ""} /></FormField>
-    <FormField  id={`${prefix}-mission`} label={<>{translateUi((en) ? "en" : "ar", "رسالة الجهة", "Mission")}</>}><textarea id={`${prefix}-mission`} name="mission" dir={en?"ltr":"rtl"} rows={4} maxLength={3000} placeholder={translateUi((en) ? "en" : "ar", "رسالة الجهة وأثرها", "The organization's purpose and impact")} defaultValue={value?.mission ?? ""} /></FormField>
-  </>;
-}
+
 export function CommitteeFields({ prefix, value, locale="ar", parentOptions = [] }: { prefix: string; value?: { name: string; description: string; isPublic: boolean; parentCommitteeId?: string | null }; locale?:Locale; parentOptions?: Array<{ id: string; name: string }> }) {
   const en=locale==="en";
   return <>

@@ -183,14 +183,6 @@ export function talentPages(
   };
 }
 
-export async function talentSkillOptions() {
-  return withVisitor(async (tx) =>
-    (await tx.execute(sql`select name from lub.talent_skill_options()`)).map(
-      (row) => String(row.name),
-    ),
-  );
-}
-
 export type TalentResults = {
   items: TalentCard[];
   total: number;

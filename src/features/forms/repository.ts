@@ -76,12 +76,6 @@ export async function registrationReadiness(user:string,organization:string,roun
   return row?.data??{active:false,onboarded:false,hours:0,major:null,member:false,application:null};
  });
 }
-export async function managedRound(user:string,org:string,id:string){
- return withUser(user,async tx=>{
-  const [row]=await tx.execute<{data:Round|null}>(sql`select lub.managed_registration_round(${org},${id}) as data`);
-  return row?.data??undefined;
- });
-}
 
 export async function organizationApplicationPage(user:string,org:string,filters:Filters){
  const {items,counts}=await readApplications(user,org,filters,26);

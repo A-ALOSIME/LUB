@@ -44,5 +44,5 @@ function NativeSelect({className,size="default",children,value,defaultValue,id,d
   </div></DirectionProvider>;
 }
 function NativeSelectOption(props:React.ComponentProps<"option">){return <option {...props}/>;}
-function NativeSelectOptGroup(props:React.ComponentProps<"optgroup">){return <optgroup {...props}/>;}
-export {NativeSelect,NativeSelectOption,NativeSelectOptGroup};
+
+export { NativeSelect, NativeSelectOption }

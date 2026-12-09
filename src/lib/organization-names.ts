@@ -16,5 +16,5 @@ export const englishOrganizationNames:Readonly<Record<string,string>>={
   "نادي إنجاز": "Enjaz Club"
 };
 const expression=new RegExp(Object.keys(englishOrganizationNames).sort((a,b)=>b.length-a.length).map(name=>name.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")).join("|"),"gu");
-export function englishOrganizationName(text:string):string|undefined{const key=text.trim();return Object.hasOwn(englishOrganizationNames,key)?englishOrganizationNames[key]:undefined;}
+
 export function translateOrganizationNames(text:string){return text.replace(expression,name=>englishOrganizationNames[name]);}

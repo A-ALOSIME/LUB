@@ -3,20 +3,8 @@
 import {ContentText} from "@/components/content-text";
 
 import type { ReactNode } from "react";
-import { createContext, useCallback, useContext, useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import type { Locale } from "@/lib/preferences";
-
-const HeaderActionContext = createContext<(action: ReactNode | null) => void>(() => {});
-
-export function OrganizationManagementHeaderAction({ children }: { children: ReactNode }) {
-  const setAction = useContext(HeaderActionContext);
-  useEffect(() => {
-    setAction(children);
-    return () => setAction(null);
-  }, [children, setAction]);
-  return null;
-}
 
 type PageCopy = { title: string };
 
@@ -49,20 +37,15 @@ export function organizationManagementPage(pathname: string, locale: Locale): Pa
 }
 
 export function OrganizationManagementFrame({ locale, children }: { locale: Locale; children: ReactNode }) {
-  const [headerAction, setHeaderAction] = useState<ReactNode>(null);
-  const setAction = useCallback((action: ReactNode | null) => setHeaderAction(() => action), []);
   const pathname = usePathname() ?? "";
   const segments = pathname.split("/").filter(Boolean);
   const page = organizationManagementPage(pathname, locale);
   const organizationOverview = segments.length === 3;
   const taskDetail = segments[3] === "tasks" && segments.length === 5;
-  return <HeaderActionContext.Provider value={setAction}>
-    <main className={`organization-management-page organization-management-page--wide workspace-content min-w-0${organizationOverview ? " organization-management-page--overview" : ""}`}>
+  return <main className={`organization-management-page organization-management-page--wide workspace-content min-w-0${organizationOverview ? " organization-management-page--overview" : ""}`}>
       {!organizationOverview && !taskDetail && <header className="workspace-page-header">
         <h1><ContentText value={page.title}/></h1>
-        {headerAction && <div className="organization-management-header-action">{headerAction}</div>}
       </header>}
       {children}
-    </main>
-  </HeaderActionContext.Provider>;
+    </main>;
 }

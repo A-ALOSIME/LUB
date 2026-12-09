@@ -12,7 +12,6 @@ import {Textarea} from "@/components/ui/textarea";
 import {Separator} from "@/components/ui/separator";
 import {FieldGroup} from "@/components/ui/field";
 import {ValidatedField} from "@/components/validated-field";
-import { FilePickerInput } from "@/components/file-picker-input";
 import { EventPosterField } from "./event-poster-field";
 import {WorkflowForm} from "@/features/forms/mutation-form";
 import {DateRangeInput} from "@/features/forms/date-input";
@@ -56,5 +55,3 @@ export function EventFields({value,templates=[],locale="ar",organization}:{value
   <section><Separator/><h3>{c("الساعات","Hours")}</h3>{field("hours",c("ساعات حضور أعضاء الجهة","Attendance hours for organization members"),<Input id={`${id}-hours`} name="hours" type="number" min={0} max={1000} step="0.01" required readOnly={frozen} defaultValue={value?.attendance_hours??"0"}/>,true)}</section>
  </div>;
 }
-
-export function EventAttachment({event,locale="ar"}:{event:string;locale?:Locale}){const [asset,setAsset]=useState("");const [pending,setPending]=useState(false);const [error,setError]=useState("");const en=locale==="en",c=createTranslator(en ? "en" : "ar");async function upload(file?:File){if(!file)return;setPending(true);setError("");setAsset("");try{const body=new FormData();body.set("file",file);const response=await fetch("/files/upload",{method:"POST",body});const result=await response.json() as {id?:string};if(!response.ok||!result.id)throw new Error();setAsset(result.id);}catch{setError(c("تعذّر رفع الملف. استخدم PDF أو JPEG أو PNG حتى 5 ميجابايت.","Upload failed. Use a PDF, JPEG or PNG up to 5 MB."));}finally{setPending(false);}}return <EventForm operation="attach" fields={{event,asset}} disabled={pending||!asset} label={c("حفظ مرفق الفعالية","Save event attachment")} locale={locale}><FormField  label={<>{c("نوع الملف","File type")}</>}><NativeSelect name="kind"><option value="Approval">{c("الموافقة الخارجية","External approval")}</option><option value="Attendance">{c("كشف الحضور","Attendance sheet")}</option><option value="Report">{c("التقرير الختامي","Final report")}</option><option value="Photo">{c("صورة","Photo")}</option></NativeSelect></FormField><div className="grid gap-2"><span className="text-sm font-medium">{c("الملف","File")}</span><FilePickerInput accept="application/pdf,image/jpeg,image/png" disabled={pending} locale={locale} ariaLabel={c("مرفق الفعالية","Event attachment")} onChange={e=>void upload(e.target.files?.[0])}/></div>{pending&&<p role="status">{c("جارٍ رفع الملف…","Uploading file…")}</p>}{error&&<p role="alert" className="error-message">{error}</p>}</EventForm>;}

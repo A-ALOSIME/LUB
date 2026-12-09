@@ -33,14 +33,7 @@ export async function openingRequests(
     return row.data as OpeningWorkspace;
   });
 }
-export async function pendingOpeningRequestCount(user: string) {
-  return withUser(user, async (tx) => {
-    const [row] = await tx.execute(
-      sql`select count(*)::int as count from lub.organization_opening_requests where status_code='Pending' and lub.is_super_admin()`,
-    );
-    return Number(row.count);
-  });
-}
+
 export async function ownOpeningRequest(user: string, id: string) {
   return withUser(user, async (tx) => {
     const [row] = await tx.execute(

@@ -1,6 +1,5 @@
 import {OrganizationLogo} from "@/components/organization-logo";
 import {t as translateUi} from "@/lib/i18n";
-import Link from "next/link";
 import Image from "next/image";
 import type {Locale} from "@/lib/preferences";
 import {EventIcon} from "./icon";
@@ -223,29 +222,4 @@ export function EventExampleDetail({example, locale}: {example: EventExample; lo
       </div>
     </div>
   </article>;
-}
-
-export function EventExamples({locale}: {locale: Locale}) {
-  const en = locale === "en";
-  const text = (value: LocalizedText) => en ? value.en : value.ar;
-
-  return <section className="event-examples-section" aria-label={translateUi((en) ? "en" : "ar", "فعاليات الأندية", "Student organization events")}>
-    <ul className="event-examples-grid">
-      {eventExamples.map(example => <li key={example.id}>
-        <Link href={`/events/examples/${example.id}`} className={`panel event-example-card event-example-card--${example.theme}`}>
-          <div className={`event-example-poster event-example-poster--${example.theme}`}>
-            <Image src={example.image} alt={text(example.imageAlt)} width={example.imageWidth} height={example.imageHeight} sizes="(max-width: 40rem) 100vw, (max-width: 80rem) 50vw, 33vw" unoptimized loading="lazy"/>
-          </div>
-          <div className="event-example-copy">
-            <h3 className="event-example-title" dir="auto">{example.cardTitleLines ? example.cardTitleLines.map(line => <span className="block" key={line.ar}>{text(line)}</span>) : text(example.title)}</h3>
-            <p className="event-example-date"><EventIcon name="calendar"/><span>{example.cardDateLines ? example.cardDateLines.map(line => <span className="block" key={line.ar}>{text(line)}</span>) : text(example.date)}</span></p>
-            <div className="event-example-club" dir="auto">
-              <OrganizationLogo name={example.organization[locale]} src={example.organizationLogo} className="event-example-club-logo"/>
-              <span>{text(example.organization)}</span>
-            </div>
-          </div>
-        </Link>
-      </li>)}
-    </ul>
-  </section>;
 }
