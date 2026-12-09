@@ -6,6 +6,7 @@
 !tsconfig.json
 !postcss.config.mjs
 !scripts/
+scripts/*
 !scripts/prepare-standalone.mjs
 !scripts/public-site-build-meta.ts
 !public/
