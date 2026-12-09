@@ -66,7 +66,7 @@ beforeAll(async () => {
   db = new PGlite();
   await db.exec("create role anon; create role authenticated; create schema auth; create table auth.users(id uuid primary key); create function auth.uid() returns uuid language sql stable as $$select nullif(current_setting('request.jwt.claim.sub',true),'')::uuid$$; grant usage on schema auth to anon,authenticated; grant execute on function auth.uid() to anon,authenticated;");
   await storageFixture(db);
-  for (const file of ["schema18.sql", "administration18.sql", "hours18.sql", "campaigns18.sql", "tasks18.sql", "assets18.sql", "skills18.sql", "task-reads18.sql"]) await db.exec(readFileSync(`scripts/schema-simplification/${file}`, "utf8"));
+  for (const file of ["schema.sql", "administration.sql", "hours.sql", "campaigns.sql", "tasks.sql", "assets.sql", "skills.sql", "task-reads.sql"]) await db.exec(readFileSync(`database/${file}`, "utf8"));
 }, 30000);
 beforeEach(async () => {
   await db.exec("begin");

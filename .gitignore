@@ -6,6 +6,7 @@ test-results/
 playwright-report/
 .env*
 !.env.example
+/lub-connection.env
 .dev.vars*
 *.tsbuildinfo
 next-env.d.ts

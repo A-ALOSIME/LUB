@@ -10,7 +10,7 @@ async function save(target:string|null=null,published=true,pinned=false,asset:st
 async function visible(){return(await db.query<{id:string;title:string}>("select * from lub.public_organization_announcements($1,'ar')",[id(100)])).rows;}
 beforeAll(async()=>{
  db=new PGlite();await db.exec("create role anon;create role authenticated;create schema auth;create table auth.users(id uuid primary key);create function auth.uid() returns uuid language sql stable as $$select nullif(current_setting('request.jwt.claim.sub',true),'')::uuid$$;grant usage on schema auth to anon,authenticated;grant execute on function auth.uid() to anon,authenticated;");await storageFixture(db);
- for(const file of ["schema18.sql","administration18.sql","campaigns18.sql","hours18.sql","tasks18.sql","assets18.sql","announcements18.sql"])await db.exec(readFileSync(`scripts/schema-simplification/${file}`,"utf8"));
+ for(const file of ["schema.sql","administration.sql","campaigns.sql","hours.sql","tasks.sql","assets.sql","announcements.sql"])await db.exec(readFileSync(`database/${file}`,"utf8"));
 },30000);
 beforeEach(async()=>{
  await db.exec("begin");for(let n=1;n<=3;n++){await db.query("insert into auth.users values($1)",[id(n)]);await db.query("insert into lub.users(id,email,email_verified_at,full_name_ar,university_id_ciphertext,university_id_lookup_hash,major_name,academic_level,onboarded_at) values($1,$2,now(),'طالب','encrypted',$3,'نظم معلومات','5',now())",[id(n),`announcement18-${n}@example.invalid`,String(n).repeat(64)]);}

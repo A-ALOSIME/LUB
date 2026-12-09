@@ -2,7 +2,7 @@
 import "server-only";
 import { and, eq, asc, ilike, sql } from "drizzle-orm";
 import { withVisitor } from "@/db/client";
-import { organizations } from "@/db/schema";
+import { organizations } from "./fixtures/legacy-schema";
 import { slugSchema, type DiscoveryFilters } from "@/features/organizations/validation";
 import { contactChannelFromStoredLink } from "@/features/organizations/contact-channels";
 

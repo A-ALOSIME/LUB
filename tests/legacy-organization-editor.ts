@@ -1,6 +1,6 @@
 import { and, eq, sql } from "drizzle-orm";
 import { withUser, type Transaction } from "@/db/client";
-import { organizations, committees, tags, organizationTags, organizationLinks } from "@/db/schema";
+import { organizations, committees, tags, organizationTags, organizationLinks } from "./fixtures/legacy-schema";
 import type { OrganizationProfileInput, CommitteeInput } from "@/features/organizations/validation";
 
 // These operations belong to the frozen pre-simplification integration fixture.

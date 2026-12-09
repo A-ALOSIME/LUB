@@ -15,7 +15,7 @@ import {notificationRevision} from "@/features/activity/revision";
 const id=(n:number)=>`a0000000-0000-4000-8000-${String(n).padStart(12,"0")}`;
 beforeAll(async()=>{
  db=new PGlite();database=drizzle(db);await db.exec("create role anon;create role authenticated;create schema auth;create table auth.users(id uuid primary key);create function auth.uid() returns uuid language sql stable as $$select nullif(current_setting('request.jwt.claim.sub',true),'')::uuid$$;grant usage on schema auth to anon,authenticated;grant execute on function auth.uid() to anon,authenticated;");
- for(const file of ["schema18.sql","administration18.sql","campaigns18.sql","hours18.sql","tasks18.sql","notifications18.sql"])await db.exec(readFileSync(`scripts/schema-simplification/${file}`,"utf8"));
+ for(const file of ["schema.sql","administration.sql","campaigns.sql","hours.sql","tasks.sql","notifications.sql"])await db.exec(readFileSync(`database/${file}`,"utf8"));
 },30000);
 beforeEach(async()=>{
  for(const n of [1,2]){await db.query("insert into auth.users values($1)",[id(n)]);await db.query("insert into lub.users(id,email,email_verified_at,full_name_ar) values($1,$2,now(),'طالب')",[id(n),`notice18-${n}@example.invalid`]);}

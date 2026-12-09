@@ -3,7 +3,7 @@ import { PGlite } from "@electric-sql/pglite";
 import { drizzle, type PgliteDatabase } from "drizzle-orm/pglite";
 import { sql } from "drizzle-orm";
 import { beforeEach, afterEach, expect, it, vi } from "vitest";
-import * as schema from "@/db/schema";
+import * as schema from "./fixtures/legacy-schema";
 import { discoverySchema, organizationProfileSchema, organizationPublicProfileContentSchema, type CreateOrganizationInput } from "@/features/organizations/validation";
 
 let engine: PGlite;

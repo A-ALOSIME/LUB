@@ -2,7 +2,7 @@ import "server-only";
 import {talentOrganizationLogo} from "@/features/talent/repository";
 import { eq,sql } from "drizzle-orm";
 import { withUser } from "@/db/client";
-import { users } from "@/db/schema";
+import { users } from "./fixtures/legacy-schema";
 import type { StudentProfile } from "@/features/profile/repository";
 import type { getMembershipHistory } from "./legacy-membership-history";
 // One scoped read supplies the personal dashboard. Never share-cache this data.

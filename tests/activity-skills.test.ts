@@ -101,8 +101,8 @@ beforeAll(async () => {
     `create role anon;create role authenticated;create schema auth;create table auth.users(id uuid primary key);create function auth.uid() returns uuid language sql stable as $$select nullif(current_setting('request.jwt.claim.sub',true),'')::uuid$$;grant usage on schema auth to authenticated;grant execute on function auth.uid() to authenticated;`,
   );
   await storageFixture(db);
-  for (const file of ["schema18.sql","administration18.sql","campaigns18.sql","hours18.sql","tasks18.sql","assets18.sql","skill-catalog18.sql","skills18.sql","task-reads18.sql"]) {
-    await db.exec(readFileSync("scripts/schema-simplification/"+file,"utf8"));
+  for (const file of ["schema.sql","administration.sql","campaigns.sql","hours.sql","tasks.sql","assets.sql","skill-catalog.sql","skills.sql","task-reads.sql"]) {
+    await db.exec(readFileSync("database/"+file,"utf8"));
   }
 }, 30000);
 beforeEach(async () => {

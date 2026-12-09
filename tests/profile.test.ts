@@ -34,8 +34,8 @@ beforeEach(async () => {
     grant usage on schema auth to authenticated; grant execute on function auth.uid() to authenticated;
     insert into auth.users values ('${alice.id}'), ('${bob.id}');`);
   await storageFixture(engine);
-  await engine.exec(readFileSync("scripts/schema-simplification/schema18.sql","utf8"));
-  await engine.exec(readFileSync("scripts/schema-simplification/account18.sql","utf8"));
+  await engine.exec(readFileSync("database/schema.sql","utf8"));
+  await engine.exec(readFileSync("database/account.sql","utf8"));
 }, 30000);
 // The repository creates its own transactions. Use a fresh database, not nested BEGIN/COMMIT.
 afterEach(async () => { await engine.close(); vi.unstubAllEnvs(); });

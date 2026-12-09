@@ -25,8 +25,8 @@ beforeAll(async () => {
   db = new PGlite();
   await db.exec("create role anon; create role authenticated; create schema auth; create table auth.users(id uuid primary key); create function auth.uid() returns uuid language sql stable as $$select nullif(current_setting('request.jwt.claim.sub',true),'')::uuid$$; grant usage on schema auth to anon,authenticated; grant execute on function auth.uid() to anon,authenticated;");
   await storageFixture(db);
-  for (const file of ["schema18", "administration18", "forms18", "form-library18", "campaigns18", "hours18", "tasks18", "assets18", "announcements18", "events18", "organization-public18"]) {
-    await db.exec(readFileSync(`scripts/schema-simplification/${file}.sql`, "utf8"));
+  for (const file of ["schema", "administration", "forms", "form-library", "campaigns", "hours", "tasks", "assets", "announcements", "events", "organization-public"]) {
+    await db.exec(readFileSync(`database/${file}.sql`, "utf8"));
   }
   await db.exec(`
 insert into auth.users values ('a0000000-0000-4000-8000-000000000001'),('a0000000-0000-4000-8000-000000000002');

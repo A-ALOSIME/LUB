@@ -1,6 +1,6 @@
 import { asc, eq, sql } from "drizzle-orm";
 import { withUser } from "@/db/client";
-import { organizations, organizationMemberships } from "@/db/schema";
+import { organizations, organizationMemberships } from "./fixtures/legacy-schema";
 
 export async function getMembershipHistory(userId: string) {
   return withUser(userId, tx => tx.select({ id: organizationMemberships.id, organizationName: organizations.nameAr, logo:organizations.logoUrl, type:organizations.typeCode, hours:sql<string>`coalesce((select sum(h.hours) from lub.hour_records h where h.organization_id=lub.organizations.id and h.organization_membership_id in (select id from lub.organization_memberships where user_id=${userId}) and h.status_code='Approved'),0)::text`, slug: organizations.slug, organizationStatus: organizations.statusCode,

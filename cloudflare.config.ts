@@ -33,8 +33,6 @@ export default defineConfig({
       DATABASE_URL: bindings.secret(),
       HYPERDRIVE: bindings.hyperdrive({ id: "e158eb91367d419d98f0c624c52a6a3c" }),
       VINEXT_KV_CACHE: bindings.kv({ id: "21056f9634e3420b807b2008752c5481" }),
-      AI_SERVICE_URL: bindings.secret(),
-      AI_SERVICE_TOKEN: bindings.secret(),
       IDENTIFIER_ENCRYPTION_KEY: bindings.secret(),
       IDENTIFIER_LOOKUP_KEY: bindings.secret(),
       NEXT_PUBLIC_SUPABASE_URL: bindings.text(publicEnv.NEXT_PUBLIC_SUPABASE_URL ?? ""),

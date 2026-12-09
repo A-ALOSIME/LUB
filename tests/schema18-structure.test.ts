@@ -14,7 +14,7 @@ async function rejected(run: () => Promise<unknown>) {
 beforeAll(async () => {
   db = new PGlite();
   await db.exec("create role anon; create role authenticated; create schema auth; create table auth.users(id uuid primary key); create function auth.uid() returns uuid language sql stable as $$select nullif(current_setting('request.jwt.claim.sub',true),'')::uuid$$; grant usage on schema auth to anon,authenticated; grant execute on function auth.uid() to anon,authenticated;");
-  await db.exec(readFileSync("scripts/schema-simplification/schema18.sql", "utf8"));
+  await db.exec(readFileSync("database/schema.sql", "utf8"));
 }, 30000);
 beforeEach(async () => {
   await db.exec("begin");

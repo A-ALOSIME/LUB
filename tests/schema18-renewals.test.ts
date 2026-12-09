@@ -28,7 +28,7 @@ async function transition(campaign: string, operation: string, expected: string)
 async function cases(campaign: string) { await db.exec("reset role"); return (await db.query<{ id: string; user_id: string; status_code: string }>("select id,user_id,status_code from lub.membership_cases where campaign_id=$1 order by user_id", [campaign])).rows; }
 beforeAll(async () => {
   db = new PGlite(); await db.exec("create role anon; create role authenticated; create schema auth; create table auth.users(id uuid primary key); create function auth.uid() returns uuid language sql stable as $$select nullif(current_setting('request.jwt.claim.sub',true),'')::uuid$$; grant usage on schema auth to anon,authenticated; grant execute on function auth.uid() to anon,authenticated;");
-  for (const file of ["schema18.sql", "administration18.sql", "forms18.sql", "form-library18.sql", "campaigns18.sql", "renewals18.sql","campaign-reads18.sql"]) await db.exec(readFileSync(`scripts/schema-simplification/${file}`, "utf8"));
+  for (const file of ["schema.sql", "administration.sql", "forms.sql", "form-library.sql", "campaigns.sql", "renewals.sql","campaign-reads.sql"]) await db.exec(readFileSync(`database/${file}`, "utf8"));
 }, 30000);
 beforeEach(async () => {
   reads=0;await db.exec("begin");

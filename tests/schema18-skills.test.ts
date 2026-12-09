@@ -31,7 +31,7 @@ async function own(n=1){return(await db.query<{skills:Skill[]}>("select lub.own_
 beforeAll(async()=>{
  db=new PGlite();database=drizzle(db);await db.exec("create role anon;create role authenticated;create role lub_runtime;create schema auth;create table auth.users(id uuid primary key);create function auth.uid() returns uuid language sql stable as $$select nullif(current_setting('request.jwt.claim.sub',true),'')::uuid$$;grant usage on schema auth to anon,authenticated;grant execute on function auth.uid() to anon,authenticated;");
  await storageFixture(db);
- for(const file of ["schema18.sql","account18.sql","administration18.sql","forms18.sql","form-library18.sql","campaigns18.sql","hours18.sql","tasks18.sql","announcements18.sql","events18.sql","event-registration18.sql","skill-catalog18.sql","skills18.sql","members18.sql","talent18.sql"])await db.exec(readFileSync(`scripts/schema-simplification/${file}`,"utf8"));
+ for(const file of ["schema.sql","account.sql","administration.sql","forms.sql","form-library.sql","campaigns.sql","hours.sql","tasks.sql","announcements.sql","events.sql","event-registration.sql","skill-catalog.sql","skills.sql","members.sql","talent.sql"])await db.exec(readFileSync(`database/${file}`,"utf8"));
 },30000);
 beforeEach(async()=>{
  mocks.user.mockResolvedValue({id:id(1)});await db.exec("begin");for(let n=1;n<=3;n++){await db.query("insert into auth.users values($1)",[id(n)]);await db.query("insert into lub.users(id,email,email_verified_at,full_name_ar,university_id_ciphertext,university_id_lookup_hash,major_name,academic_level,onboarded_at,public_slug) values($1,$2,now(),'طالب','encrypted',$3,'نظم معلومات','5',now(),$4)",[id(n),`skills18-${n}@example.invalid`,String(n).repeat(64),id(400+n)]);}

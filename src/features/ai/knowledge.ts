@@ -1,3 +1,3 @@
-import knowledgeSources from "../../../services/ai/knowledge.json";
+import knowledgeSources from "./knowledge.json";
 export const publicKnowledge=knowledgeSources;
 export type KnowledgeSource=(typeof knowledgeSources)[number];
